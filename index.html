@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="پرونده محرمانه: بازخوانی تاریک داستان Assassin's Creed؛ تولد دوباره آلتایر و راز سیب عدن.">
+  <title>ASSASSIN'S CREED I — THE BLOOD ARCHIVE | DinoWeb</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Cinzel:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- GSAP برای انیمیشن‌های سینمایی؛ در صورت نبود اینترنت، انیمیشن‌های CSS همچنان فعال‌اند. -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="scanlines"></div>
+  <div class="blood-wash"></div>
+  <div class="cursor-aura" aria-hidden="true"></div>
+  <div class="blood-particles" aria-hidden="true"></div>
+  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false"><span class="sound-icon">♫</span><span class="sound-label">پخش موسیقی تاریک</span><i class="sound-bars"><b></b><b></b><b></b><b></b></i></button>
+  <div class="depth-indicator" aria-hidden="true">3D MEMORY // LIVE</div>
+  <div class="preloader" id="preloader">
+    <div class="preloader-mark"><img src="assassins-creed-logo.png" alt="Assassin's Creed"></div>
+    <div class="preloader-line"><span></span></div>
+    <p>پرونده در حال گشوده شدن است...</p>
+    <small>ABSTERGO INDUSTRIES // CLASSIFIED</small>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="بازگشت به ابتدا">
+      <img src="assassins-creed-logo.png" alt="نشان اساسینز کرید">
+      <span><b>THE BLOOD ARCHIVE</b><small>MEMORY IS A KNIFE</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو"><i></i><i></i><i></i></button>
+    <nav id="mainNav">
+      <a href="#story">روایت کامل</a><a href="#altair">آلتایر</a><a href="#targets">نه هدف</a><a href="#cities">سرزمین‌ها</a><a href="#creed">عقیده</a>
+    </nav>
+    <a class="top-cta" href="#classified">ورود به پرونده <span>↙</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-backdrop"></div>
+      <div class="hero-vignette"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="red-dot"></span> پرونده شماره ۱۱۹۱ / شام / محرمانه</div>
+        <h1 class="hero-title"><span>هیچ</span><em>عدالتی</em><br>بی‌<strong>خون</strong> نوشته نمی‌شود.</h1>
+        <p class="hero-lead">پیش از آن‌که نامش افسانه شود، آلتایر ابن‌لااحد باید سقوط می‌کرد؛ تا دوباره از خاکستر غرور خودش برخیزد.</p>
+        <div class="hero-actions">
+          <a class="btn btn-red" href="#story">ورود به خاطرات <b>⟵</b></a>
+          <a class="btn btn-ghost" href="#altair">شناختن قاتل <b>＋</b></a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>۱۱۹۱</strong><small>سال وقوع داستان</small></div>
+          <div><strong>۹</strong><small>هدف اصلی</small></div>
+          <div><strong>۳</strong><small>شهر بزرگ</small></div>
+        </div>
+      </div>
+      <div class="hero-side-note">NOTHING IS TRUE<br>EVERYTHING IS PERMITTED</div>
+      <div class="hero-scroll"><span></span> به اعماق خاطرات برو</div>
+      <div class="hero-stamp">CLASSIFIED<br><b>RED LEVEL</b></div>
+    </section>
+
+    <section class="intro section-pad">
+      <div class="section-kicker">۰۱ / پیش‌درآمد</div>
+      <div class="intro-grid">
+        <div class="intro-copy reveal">
+          <h2>یک عقیده.<br><span>هزاران زخم.</span></h2>
+          <p>سال ۱۱۹۱ میلادی است. جنگ صلیبی سوم سرزمین مقدس را به میدان نبردی بی‌پایان تبدیل کرده؛ پادشاهان برای قدرت می‌جنگند، فرماندهان به نام خدا خون می‌ریزند و مردمان عادی زیر چرخ‌های تاریخ خرد می‌شوند.</p>
+          <p>در سایه‌ی این آشوب، جنگی پنهان جریان دارد؛ جنگی میان محفل اساسین‌ها و فرقه‌ی تمپلارها. هیچ پرچمی آن را اعلام نمی‌کند و هیچ ارتشی آن را به رسمیت نمی‌شناسد. اما نتیجه‌اش می‌تواند سرنوشت جهان را تغییر دهد.</p>
+          <div class="quote-mark">«ما در تاریکی کار می‌کنیم تا به روشنایی خدمت کنیم.»</div>
+        </div>
+        <figure class="intro-image reveal">
+          <img src="city-rooftop.png" alt="آلتایر بر فراز شهر">
+          <figcaption><span>MEMORY FRAGMENT 01</span><b>شهر، شاهد خاموش جنایت‌هاست.</b></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="altair-section" id="altair">
+      <div class="altair-art"><img src="altaïr.png" alt="تصویر آلتایر ابن‌لااحد"></div>
+      <div class="altair-content reveal">
+        <div class="section-kicker">۰۲ / سوژه‌ی اصلی</div>
+        <h2>آلتایر<br><span>ابن‌لااحد</span></h2>
+        <div class="latin">ALTAÏR IBN-LA'AHAD</div>
+        <p>استاد جوان و مغرور محفل، مبارزی بی‌رقیب و قاتلی که تصور می‌کند هیچ‌کس هم‌تراز او نیست. آلتایر در آغاز داستان، مهارت دارد اما خرد ندارد؛ تیغه‌اش سریع است، ولی ذهنش هنوز اسیر خودبزرگ‌بینی است.</p>
+        <p>شکست در معبد سلیمان همه‌چیز را از او می‌گیرد: رتبه، سلاح‌ها، اعتبار و اعتماد استادش. او مجبور می‌شود از پایین‌ترین پله‌ها دوباره بالا برود؛ نه فقط برای بازپس‌گیری جایگاهش، بلکه برای فهمیدن معنای واقعی عقیده.</p>
+        <div class="trait-list"><span>غرورِ شکسته</span><span>انضباط مرگبار</span><span>ذهنِ پرسشگر</span></div>
+      </div>
+      <div class="vertical-word">THE MASTER ASSASSIN</div>
+    </section>
+
+    <section class="story section-pad" id="story">
+      <div class="section-heading reveal">
+        <div><div class="section-kicker">۰۳ / بازسازی خاطرات — شامل اسپویل کامل</div><h2>داستانی که با <span>خیانت</span> آغاز شد.</h2></div>
+        <p>روایت کامل خط اصلی بازی؛ از سقوط آلتایر تا حقیقتی که پشت نقاب استاد پنهان شده بود.</p>
+      </div>
+      <div class="timeline">
+        <article class="chapter reveal">
+          <div class="chapter-no">I</div><div class="chapter-body">
+            <span class="chapter-tag">سقوط</span><h3>معبد سلیمان؛ نخستین گناه</h3>
+            <p>آلتایر همراه مالک و برادرش کدار به معبد سلیمان نفوذ می‌کند تا شیئی باستانی را از دست تمپلارها خارج کند. اما غرور او مأموریت را به فاجعه می‌کشاند: هشدارهای مالک را نادیده می‌گیرد، درگیری را تشدید می‌کند و در نهایت گروه مجبور به عقب‌نشینی می‌شود. کدار کشته می‌شود و مالک با زخمی عمیق و نفرتی تازه بازمی‌گردد.</p>
+            <p>آلتایر با شکست به مصیاف برمی‌گردد. المعلم، استاد محفل، او را به‌خاطر نقض اصول و به خطر انداختن برادرانش مجازات می‌کند. جایگاهش را می‌گیرد و او را به مرتبه‌ی یک نوآموز تنزل می‌دهد.</p>
+          </div><figure><img src="combat.png" alt="نبرد آلتایر"><figcaption>THE FALL OF PRIDE</figcaption></figure>
+        </article>
+        <article class="chapter reverse reveal">
+          <div class="chapter-no">II</div><div class="chapter-body">
+            <span class="chapter-tag">بازگشت از صفر</span><h3>نه نام؛ نه جایگاه؛ فقط یک تیغه</h3>
+            <p>المعلم به آلتایر فرصتی برای جبران می‌دهد: باید نه چهره‌ی کلیدی را که در توطئه‌ای بزرگ نقش دارند، از میان بردارد. پیش از هر ترور، آلتایر به شهر می‌رود، از برج‌ها بالا می‌رود، اطلاعات جمع می‌کند، با خبرچین‌ها و شهروندان ارتباط می‌گیرد و مسیر فرار را می‌سنجد.</p>
+            <p>هر مأموریت فقط یک قتل نیست؛ آزمونی است برای کنترل نفس. آلتایر باید بیاموزد که تیغه بدون شناخت، تنها ابزار خشونت است.</p>
+          </div><figure><img src="rooftops.png" alt="پشت‌بام‌های شهر"><figcaption>THE CITY IS YOUR WEAPON</figcaption></figure>
+        </article>
+        <article class="chapter reveal">
+          <div class="chapter-no">III</div><div class="chapter-body">
+            <span class="chapter-tag">رد خون</span><h3>سه شهر؛ یک توطئه</h3>
+            <p>رد مأموریت‌ها آلتایر را میان مصیاف، اورشلیم، عکا و دمشق می‌گرداند. او با فرماندهان نظامی، بازرگانان بانفوذ، واعظان افراطی و چهره‌های سیاسی روبه‌رو می‌شود. هر هدف، بخشی از شبکه‌ای را آشکار می‌کند که در پشت جنگ و آشوب، برای کنترل مردم و دست‌یابی به قدرتی فراتر از سیاست تلاش می‌کند.</p>
+            <p>در مسیر، رابطه‌ی آلتایر با مالک نیز تیره می‌شود. مالک که برادرش را از دست داده، آلتایر را مسئول می‌داند. این زخم شخصی، سایه‌ای بر مأموریت‌های محفل می‌اندازد.</p>
+          </div><figure><img src="damascus.png" alt="کوچه‌های دمشق"><figcaption>DAMASCUS — CITY OF SECRETS</figcaption></figure>
+        </article>
+        <article class="chapter reverse reveal">
+          <div class="chapter-no">IV</div><div class="chapter-body">
+            <span class="chapter-tag">شکستن پرده</span><h3>هدف‌ها، قربانی یا هیولا؟</h3>
+            <p>با هر ترور، آلتایر گفت‌وگویی پایانی با قربانی خود دارد. آن‌ها پیش از مرگ، از انگیزه‌هایشان می‌گویند و تصویری پیچیده‌تر از جهان ارائه می‌کنند. بعضی ادعا می‌کنند برای پایان دادن به جنگ و آشوب، به کنترل و نظم نیاز است؛ بعضی دیگر از آزادی حرف می‌زنند، اما روش‌هایشان همان‌قدر بی‌رحمانه است.</p>
+            <p>آلتایر کم‌کم درمی‌یابد که مرز میان خیر و شر به سادگی پرچم‌های دو طرف نیست. او شروع به پرسیدن سؤال‌هایی می‌کند که پیش‌تر حتی جرئت فکر کردن به آن‌ها را نداشت.</p>
+          </div><figure><img src="leap.png" alt="پرش ایمان"><figcaption>THE TRUTH HIDES IN PLAIN SIGHT</figcaption></figure>
+        </article>
+        <article class="chapter reveal">
+          <div class="chapter-no">V</div><div class="chapter-body">
+            <span class="chapter-tag">چهره‌ی واقعی</span><h3>المعلم؛ استاد یا زندان‌بان؟</h3>
+            <p>پس از حذف نه هدف، آلتایر به مصیاف بازمی‌گردد؛ اما چیزی درست نیست. المعلم که در تمام مسیر راهنمای او بوده، حقیقت را آشکار می‌کند: او خود در پی قدرت سیب عدن است؛ شیئی باستانی که توانایی فریب حواس و کنترل ذهن انسان‌ها را دارد.</p>
+            <p>المعلم از آلتایر استفاده کرده تا رقبایش را حذف کند و راه را برای سلطه‌ی خود هموار سازد. استاد، همان کسی که از آلتایر اطاعت می‌خواست، خود به بزرگ‌ترین خیانتکار تبدیل شده است.</p>
+          </div><figure><img src="eagle.png" alt="عقاب در سایه"><figcaption>THE MASTER'S LAST LESSON</figcaption></figure>
+        </article>
+        <article class="chapter reverse reveal">
+          <div class="chapter-no">VI</div><div class="chapter-body">
+            <span class="chapter-tag">حقیقت نهایی</span><h3>سیب عدن؛ پایان یک دروغ</h3>
+            <p>آلتایر در مصیاف با المعلم روبه‌رو می‌شود. استاد با قدرت سیب، توهم‌هایی می‌سازد و تلاش می‌کند اراده‌ی آلتایر را درهم بشکند. اما آلتایر تسلیم نمی‌شود. نبرد نهایی میان شاگرد و استاد، رویارویی دو برداشت از عقیده است: اطاعت کورکورانه و آزادیِ همراه با مسئولیت.</p>
+            <p>آلتایر المعلم را شکست می‌دهد و سیب عدن را به دست می‌آورد. اما این پیروزی، پاسخ همه‌چیز نیست. شیء باستانی نقشه‌ای از مکان‌های دیگر و نشانه‌هایی فراتر از درک او را آشکار می‌کند؛ سرنخی از تمدنی پیشین و حقیقتی بزرگ‌تر.</p>
+          </div><figure><img src="city-rooftop.png" alt="شهر در مه"><figcaption>THE APPLE REVEALS MORE THAN IT HIDES</figcaption></figure>
+        </article>
+      </div>
+      <div class="ending-card reveal"><span>پایان خاطره‌ی نخست</span><h3>او استاد شد؛ اما دیگر هرگز همان مرد سابق نبود.</h3><p>آلتایر از غرور تهی شد، اما از پرسش سرشار. راه او تازه آغاز شده بود.</p></div>
+    </section>
+
+    <section class="targets section-pad" id="targets">
+      <div class="section-heading reveal"><div><div class="section-kicker">۰۴ / فهرست حذف</div><h2>نه هدفِ <span>یک توطئه</span></h2></div><p>چهره‌هایی که آلتایر در مسیر کشف حقیقت با آن‌ها روبه‌رو می‌شود.</p></div>
+      <div class="target-grid">
+        <div class="target-card reveal"><b>01</b><h3>Tam​​ir</h3><small>بازرگان اسلحه — دمشق</small><p>مردی که جنگ را به کالایی سودآور تبدیل کرده بود.</p></div>
+        <div class="target-card reveal"><b>02</b><h3>Garnier</h3><small>فرمانده بیمارستان — عکا</small><p>به نام درمان، اراده‌ی بیماران را می‌شکست.</p></div>
+        <div class="target-card reveal"><b>03</b><h3>Talal</h3><small>برده‌فروش — اورشلیم</small><p>انسان‌ها را همچون ابزار معامله می‌کرد.</p></div>
+        <div class="target-card reveal"><b>04</b><h3>Abu'l Nuqoud</h3><small>تاجر ثروتمند — دمشق</small><p>قدرت و ثروت را پشت نقاب مهمانی پنهان می‌کرد.</p></div>
+        <div class="target-card reveal"><b>05</b><h3>William</h3><small>فرمانده تمپلار — عکا</small><p>نظم را با مشت آهنین و سرکوب تعریف می‌کرد.</p></div>
+        <div class="target-card reveal"><b>06</b><h3>Majd Addin</h3><small>حاکم اورشلیم</small><p>با ترس و نمایش قدرت بر مردم حکومت می‌کرد.</p></div>
+        <div class="target-card reveal"><b>07</b><h3>Jubair</h3><small>دانشمند و واعظ — دمشق</small><p>در پی پاک‌سازی اندیشه‌ها و نوشته‌ها بود.</p></div>
+        <div class="target-card reveal"><b>08</b><h3>Sibrand</h3><small>فرمانده شوالیه‌ها — عکا</small><p>از ترس و تعصب برای تحکیم قدرت استفاده می‌کرد.</p></div>
+        <div class="target-card final-target reveal"><b>09</b><h3>Robert de Sablé</h3><small>استاد بزرگ تمپلارها</small><p>مهره‌ی اصلی توطئه؛ آخرین پرده پیش از حقیقت المعلم.</p></div>
+      </div>
+      <p class="tiny-note">* این فهرست، اهداف اصلی مأموریت‌های داستانی را به‌صورت خلاصه معرفی می‌کند.</p>
+    </section>
+
+    <section class="cities section-pad" id="cities">
+      <div class="section-heading reveal"><div><div class="section-kicker">۰۵ / جغرافیای خاطره</div><h2>شهرهایی که <span>راز نگه می‌دارند</span></h2></div><p>از کوچه‌های شلوغ تا برج‌های سنگی؛ هر شهر، میدان شکار و پناهگاه آلتایر است.</p></div>
+      <div class="city-grid">
+        <article class="city-card city-one reveal"><img src="damascus.png" alt="دمشق"><div class="city-overlay"><span>SYRIA</span><h3>دمشق</h3><p>بازارهای پرهیاهو، معماری سنگی و سایه‌هایی که رازها را می‌بلعند.</p></div></article>
+        <article class="city-card city-two reveal"><img src="rooftops.png" alt="اورشلیم"><div class="city-overlay"><span>HOLY LAND</span><h3>اورشلیم</h3><p>شهری مقدس که در میانه‌ی جنگ، خون و ایمان گرفتار شده است.</p></div></article>
+        <article class="city-card city-three reveal"><img src="city-rooftop.png" alt="عکا"><div class="city-overlay"><span>CRUSADER PORT</span><h3>عکا</h3><p>دژها و دیوارهایی که قدرت نظامی و ترس را به رخ می‌کشند.</p></div></article>
+      </div>
+    </section>
+
+    <section class="creed-section" id="creed">
+      <div class="creed-bg"></div><div class="creed-inner reveal">
+        <div class="section-kicker">۰۶ / سه قانون بنیادین</div>
+        <h2>عقیده را <span>به خاطر بسپار.</span></h2>
+        <div class="creed-rules">
+          <article><b>۱</b><h3>به بی‌گناهان آسیب نرسان.</h3><p>تیغه‌ی اساسین نباید بر گلوی بی‌گناه فرود آید.</p></article>
+          <article><b>۲</b><h3>همیشه در سایه پنهان شو.</h3><p>خودت را در معرض خطر قرار نده و محفل را لو نده.</p></article>
+          <article><b>۳</b><h3>محفل را به خطر نینداز.</h3><p>امنیت برادران و بقای عقیده را فدای غرور نکن.</p></article>
+        </div>
+        <div class="creed-quote">«هیچ‌چیز حقیقت ندارد؛ همه‌چیز مجاز است.»<small>— اصل بنیادین محفل اساسین‌ها</small></div>
+      </div>
+    </section>
+
+    <section class="classified section-pad" id="classified">
+      <div class="classified-panel reveal">
+        <div class="classified-top"><span>ABSTERGO / MEMORY ACCESS</span><span class="blink">● LIVE</span></div>
+        <img src="assassins-creed-logo.png" alt="نشان اساسینز کرید">
+        <h2>خاطرات پاک نمی‌شوند.</h2>
+        <p>آن‌ها فقط منتظرند کسی جرئت کند دوباره تماشایشان کند.</p>
+        <a class="btn btn-red" href="#top">بازگشت به آغاز <b>↑</b></a>
+        <div class="classified-code">SUBJECT: ALTAÏR / DNA SEQUENCE: 1191 / STATUS: UNLOCKED</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-mark">DINO<span>WEB</span></div>
+    <p>@کلیه حقوق این سایت متعلق به تیم برنامه نویسی DinoWeb می‌باشد.</p>
+    <small>FAN-MADE ARCHIVE · ASSASSIN'S CREED IS A TRADEMARK OF UBISOFT</small>
+  </footer>
+  <button class="back-top" id="backTop" aria-label="رفتن به بالا">↑</button>
+</body>
+</html>
